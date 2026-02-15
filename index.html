@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    font-family: 'Georgia', serif;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* Envelope */
+.envelope{
+    width:300px;
+    height:200px;
+    background:white;
+    margin:150px auto;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    top:-100px;
+    left:0;
+    width:0;
+    height:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:100px solid white;
+    transition:0.6s;
+}
+
+.letter{
+    display:none;
+    padding:40px;
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:20px;
+    animation:fade 2s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin-top:30px;
+    background:white;
+    color:#2575fc;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-900px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+
+<h2>To Someone Truly Special 💫</h2>
+
+<p>
+I don’t even know where to begin, because some feelings are too deep to be placed neatly into words. 
+But I wanted to try. I wanted to write something real — something honest — something that carries a small piece of what I feel every time I think of you.
+</p>
+
+<p>
+You may not realize it, but your presence has a quiet power. 
+It changes the atmosphere. It softens heavy moments. 
+It turns ordinary conversations into memories I replay in my head when I need a smile. 
+There is something about the way you exist — the way you speak, the way you laugh, the way you care — that feels rare.
+</p>
+
+<p>
+I admire your mind. The way you think. The way you see things from angles most people miss. 
+I admire your heart even more. The kindness you show without needing attention for it. 
+The softness you carry without weakness. The strength you show without arrogance.
+</p>
+
+<p>
+Being around you feels peaceful and exciting at the same time. 
+It feels like comfort and curiosity mixed together. 
+Like I’m exactly where I’m supposed to be, yet still discovering something new and beautiful.
+</p>
+
+<p>
+If I’m being honest, you inspire me. 
+You make me want to be better — not because you ask me to, but because you naturally bring out that desire. 
+You remind me that good energy still exists. That sincerity still exists. That depth still exists.
+</p>
+
+<p>
+I don’t know what the future holds. None of us do. 
+But I do know this: meeting you has been something meaningful. 
+And no matter where life takes us, I’ll always appreciate the way you made certain moments brighter just by being yourself.
+</p>
+
+<p>
+So this isn’t a dramatic confession or a grand gesture. 
+It’s simply a genuine message from my heart — telling you that you matter more than you probably know.
+</p>
+
+<p>
+And if there’s one thing I hope you never forget, it’s this:
+You are appreciated. You are valued. And you are truly special in ways words can’t fully capture.
+</p>
+
+<button onclick="celebrate()">Send Love ✨</button>
+
+</div>
+
+<script>
+
+function openLetter(){
+    document.querySelector('.envelope').style.display='none';
+    document.getElementById('letter').style.display='block';
+}
+
+function celebrate(){
+    for(let i=0;i<40;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="✨";
+        heart.className="heart";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*25+15)+"px";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
